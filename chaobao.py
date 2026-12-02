@@ -1,5 +1,6 @@
+import time,struct,serial
 kaitou=b"\xa5\x5a"
-def tocrc(a)
+def tocrc(a):
     crc=0xFFFF
     for byte in a:
           crc ^= byte << 8
@@ -9,9 +10,9 @@ def tocrc(a)
             else:
                 crc = (crc << 1) & 0xFFFF
     return crc
-def jieshou(port,timelimit=2）
+def jieshou(port,timelimit=2)
     buf =bytearray()
-    deadline=time.monotomic()+timelimit
+    deadline=time.monotonic()+timelimit
     while time.monotonic()<deadline:
             got=port.read(64)
            if got:
@@ -20,18 +21,20 @@ def jieshou(port,timelimit=2）
                     i=buf.find(kaitou)
                     if i>=0:
                           del buf[:i]
-                          len=buf[5]
-                          if tocrc( buf[2:6+len)]==buf[6 + len] | (buf[7 + len]<<8)
-                               return bytes(buf[:8+len]
+                        if len(buf)<6:
+                            break
+                          le=buf[5]
+                          if tocrc( buf[2:6+le)]==buf[6 + le] | (buf[7 + le]<<8):
+                               return bytes(buf[:8+le]
                           else
                               del buf[0]
                               continue        
-                     else
+                    else
                           break
-            return Flase
+         return None
 
-def pinzhen(type,seq,data)
-    body=bytes([03,type,seq & 0xFF,len(data)])+data
+def pinzhen(leibie,seq,data)
+    body=bytes([0x03,leibie,seq & 0xFF,len(data)])+data
     crc=tocrc(body)
-    return kaitou+body+bytes9[c&0xFF,C>>8])
+    return kaitou+body+bytes([c&0xFF,C>>8])
 
