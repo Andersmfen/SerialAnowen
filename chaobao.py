@@ -88,7 +88,7 @@ def dipian(port):
     tongdao=int(input("通道号"))
     shicejiao=float(input("实测角"))
     liangdu=int(input("亮度"))
-    data=struct.pack("<BHGFH",1,yangbenhao,tongdao,shicejiao,liangdu)
+    data=struct.pack("<BHBfH",1,yangbenhao,tongdao,shicejiao,liangdu)
     jieguo=jizhongchuli(0x30,seqnow,data,port)
     
     
