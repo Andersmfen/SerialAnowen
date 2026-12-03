@@ -94,6 +94,10 @@ def dipian(port):
     
 def dizhang(port):
     jieguo=jizhongchuli(0x03,seqnow,b'',port)
+    if jieguo is None:
+        print("none")
+        return
+
     gq1,gq2,gq3,max1,max2,max3,kedu,zhuangtai=struct.unpack_from("<HHHHHHBB",jieguo[6:6+jieguo[5]])
     print(gq1,gq2,gq3,max1,max2,max3,kedu,zhuangtai)
     
