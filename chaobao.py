@@ -84,11 +84,11 @@ def quyang(port):
     print(a,kedu)  
 
 def dipian(port):
-    yangbenhao=input("样本号")
-    tongdao=input("通道号")
-    shicejiao=input("实测角")
-    liangdu=input("亮度")
-    data=struct.pack("<bihfi",1,yangbenhao,tongdao,shicejiao,liangdu)
+    yangbenhao=int(input("样本号"))
+    tongdao=int(input("通道号"))
+    shicejiao=float(input("实测角"))
+    liangdu=int(input("亮度"))
+    data=struct.pack("<BHGFH",1,yangbenhao,tongdao,shicejiao,liangdu)
     jieguo=jizhongchuli(0x30,seqnow,data,port)
     
     
